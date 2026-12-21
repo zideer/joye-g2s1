@@ -170,7 +170,7 @@ joye-g2s1/
 
 ### 插画
 
-已生成 WebP 插画：首页主视觉 1 张、章节封面 5 张、人物立绘 7 张、故事插画 6 张、场景插画 7 张。其中故事插画已覆盖 6/35 篇，其余故事与未生成的图片回退到 `public/images/placeholder.svg`。
+已生成 WebP 插画：首页主视觉 1 张、章节封面 5 张、人物立绘 7 张、故事插画 35 张、场景插画 7 张，共 55 张，全部页面插图已补齐。`public/images/placeholder.svg` 仅作为图片加载失败时的本地回退。
 
 图片统一存放于 `public/images/`，原始 PNG 放入 `raw-images/generated/` 后运行 `npm run images`，由 Sharp 按用途裁切压缩为 WebP：
 
@@ -178,7 +178,7 @@ joye-g2s1/
 - 章节封面：`chapters/chapter-N.webp`（1536×1024）
 - 人物立绘：`characters/*.webp`（900×1200）
 - 故事插画：`stories/NN.webp`（1024×768）
-- 场景 / 装饰插画：`scenes/*.webp`、`decorations/*.webp`（1024×768）
+- 场景插画：`scenes/*.webp`（1024×768）
 
 ### 网站截图
 

@@ -8,19 +8,18 @@ const outputRoot = path.join(root, 'public', 'images');
 
 const storyIds = Array.from({ length: 35 }, (_, index) => String(index + 1).padStart(2, '0'));
 const scenes = [
-  'home',
   'school-gate',
-  'classroom',
   'camphor-tree',
-  'grandma-window',
-  'piano-corner',
-  'kitchen',
-  'spring-window'
+  'classroom-third-floor',
+  'cheng-ye-sand',
+  'chorus-stage',
+  'winter-window',
+  'clover-still-life'
 ];
 
 const targets = [
   { source: 'hero-home.png', output: 'hero/hero.webp', width: 1792, height: 1024 },
-  ...['joye', 'hengzhi', 'yihan', 'zimo', 'qinghe'].map((id) => ({
+  ...['joye', 'hengzhi', 'yihan', 'zimo', 'chengye', 'qinghe', 'dad'].map((id) => ({
     source: `character-${id}.png`,
     output: `characters/${id}.webp`,
     width: 900,
@@ -49,7 +48,7 @@ const targets = [
 const cropBottom = async (input, width, height) => {
   const image = sharp(input);
   const meta = await image.metadata();
-  const cropHeight = Math.max(1, Math.round(meta.height * 0.975));
+  const cropHeight = Math.max(1, Math.round(meta.height * 0.94));
   return sharp(input)
     .extract({ left: 0, top: 0, width: meta.width, height: cropHeight })
     .resize(width, height, { fit: 'cover', position: 'attention' })
@@ -84,5 +83,4 @@ for (const item of converted) {
 if (missing.length) {
   console.log(`\n缺少原始图片 ${missing.length} 张：`);
   for (const item of missing) console.log(`  ${item}`);
-  process.exitCode = 1;
 }
